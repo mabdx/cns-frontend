@@ -1,0 +1,97 @@
+.logs-filters {
+    margin-bottom: 2rem;
+    background: var(--glass);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    animation: fadeIn 0.8s ease-out 0.2s backwards;
+}
+
+.logs-search-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.sort-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.sort-dir-btn {
+    min-width: 100px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.date-cell {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.email-cell {
+    font-family: 'Inter', monospace;
+    font-size: 0.9rem;
+}
+
+.subject-cell {
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Specific status colors for logs if different */
+.status-sent {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.status-failed {
+    background: rgba(244, 63, 94, 0.1);
+    color: #f43f5e;
+    border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.logs-table th,
+.logs-table td {
+    padding: 1rem 1.2rem;
+}
+
+.sortable-header {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sortable-header:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #fff;
+}
+
+.clickable-row {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clickable-row:hover td {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--primary-light);
+}
+
+@media (max-width: 1024px) {
+    .logs-search-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .logs-search-grid {
+        grid-template-columns: 1fr;
+    }
+}
