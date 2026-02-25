@@ -88,9 +88,7 @@ const Templates = () => {
     if (isSelectionMode) {
       toggleSelection(tpl.id);
     } else {
-      // In future we can navigate to a template details page.
-      // For now, do nothing on click when not in selection mode.
-      return;
+      navigate(`/templates/${tpl.id}`); // Navigate to template details page
     }
   };
 
@@ -136,7 +134,7 @@ const Templates = () => {
   };
 
   const handleAddTemplate = () => {
-    navigate('/templates/create');
+    navigate('/templates/add');
   };
 
   return (

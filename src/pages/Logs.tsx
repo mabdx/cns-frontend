@@ -93,14 +93,12 @@ const Logs = () => {
     try {
       const headers = { 'Authorization': `Bearer ${token}` };
       
-      // Fetch Apps for filter
       const appsRes = await fetch(`${API_BASE_URL}/apps?size=1000`, { headers });
       if (appsRes.ok) {
         const data = await appsRes.json();
         setApps(data.content || []);
       }
 
-      // Fetch Templates for filter
       const tempsRes = await fetch(`${API_BASE_URL}/templates?size=1000`, { headers });
       if (tempsRes.ok) {
         const data = await tempsRes.json();
@@ -193,6 +191,20 @@ const Logs = () => {
               showSearch={false}
             />
             <div className="sort-controls">
+              <Select
+                value={sortDir}
+                onChange={(val) => {
+                  setSortDir((val as 'asc' | 'desc') || 'desc');
+                  setPage(0);
+                }}
+                options={[
+                  { value: 'desc', label: 'Newest first' },
+                  { value: 'asc', label: 'Oldest first' },
+                ]}
+                placeholder="Order by"
+                className="filter-select-custom"
+                showSearch={false}
+              />
               <Button type="submit" variant="secondary">Search</Button>
             </div>
           </form>
@@ -212,8 +224,8 @@ const Logs = () => {
               <table className="logs-table">
                 <thead>
                   <tr>
-                    <th 
-                      style={{ width: '150px' }} 
+                    <th
+                      style={{ width: '150px' }}
                       onClick={() => handleSort('createdAt')}
                       className="sortable-header"
                     >
@@ -221,19 +233,19 @@ const Logs = () => {
                     </th>
                     <th style={{ width: '150px' }}>App</th>
                     <th style={{ width: '150px' }}>Template</th>
-                    <th 
+                    <th
                       onClick={() => handleSort('recipientEmail')}
                       className="sortable-header"
                     >
                       Recipient {renderSortIcon('recipientEmail')}
                     </th>
-                    <th 
+                    <th
                       onClick={() => handleSort('subject')}
                       className="sortable-header"
                     >
                       Subject {renderSortIcon('subject')}
                     </th>
-                    <th 
+                    <th
                       style={{ width: '120px' }}
                       onClick={() => handleSort('status')}
                       className="sortable-header"

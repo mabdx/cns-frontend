@@ -1,0 +1,54 @@
+/* Reusing styles from RegisterApp.css for overall layout */
+
+.detail-value {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-color); /* Assuming --text-color is defined in your global styles */
+  padding: 1.2rem 1.5rem;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  word-break: break-word; /* Ensure long text wraps */
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag-badge {
+  background-color: var(--primary); /* Use your primary color for tags */
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.html-body-preview {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-color);
+  padding: 1.2rem 1.5rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  min-height: 200px;
+  overflow-y: auto; /* Add scroll if content is too long */
+  line-height: 1.6;
+}
+
+/* Basic styling for HTML content within the preview, if needed */
+.html-body-preview p {
+  margin-bottom: 1em;
+}
+.html-body-preview h1, .html-body-preview h2, .html-body-preview h3 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+.html-body-preview ul, .html-body-preview ol {
+  margin-left: 1.5em;
+  margin-bottom: 1em;
+}

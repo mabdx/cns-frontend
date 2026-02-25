@@ -15,6 +15,9 @@ const Navbar = () => {
           <Link to="/templates">Templates</Link>
         </li>
         <li>
+          <Link to="/send-notification">Send Notification</Link>
+        </li>
+        <li>
           <Link to="/logs">Logs</Link>
         </li>
       </ul>

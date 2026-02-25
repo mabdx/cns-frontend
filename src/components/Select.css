@@ -10,7 +10,7 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
-    color: #fff;
+    color: var(--text-dim); /* THE FIX: Changed from #fff to var(--text-dim) */
     padding: 1rem 1.5rem;
     border-radius: 20px;
     display: flex;

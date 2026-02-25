@@ -163,11 +163,18 @@ const LogDetails = () => {
                 <span className="email-text">{log.recipientEmail}</span>
               </div>
 
+              {/* Row 4: Retry Count (conditional) */}
+              {log.retryCount > 0 && (
+                <div className="detail-item">
+                  <label>Retry Count</label>
+                  <span>{log.retryCount}</span>
+                </div>
+              )}
+
               {/* Body */}
               <div className="detail-item full-width body-section">
                 <label>Message Body</label>
-                <div className="message-content-box">
-                  <pre>{log.body}</pre>
+                <div className="message-content-box" dangerouslySetInnerHTML={{ __html: log.body }}>
                 </div>
               </div>
             </div>

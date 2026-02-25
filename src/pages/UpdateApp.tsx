@@ -72,7 +72,7 @@ const UpdateApp = () => {
 
       if (!res.ok) {
         let errorMessage = data.message || data.error || 'Failed to update application';
-        
+
         if (data.details && typeof data.details === 'object') {
            errorMessage = Object.values(data.details).join(', ');
         } else if (data.errors && Array.isArray(data.errors)) {
@@ -80,7 +80,7 @@ const UpdateApp = () => {
         } else if (data.errors && typeof data.errors === 'object') {
            errorMessage = Object.values(data.errors).join(', ');
         }
-        
+
         throw new Error(errorMessage);
       }
 
@@ -120,7 +120,7 @@ const UpdateApp = () => {
           confirmVariant="primary"
           showCancel={false}
         />
-        <Modal 
+        <Modal
           isOpen={isUnsavedModalOpen}
           onClose={() => setIsUnsavedModalOpen(false)}
           title="Unsaved Changes"

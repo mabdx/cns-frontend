@@ -38,7 +38,7 @@ const RegisterApp = () => {
 
       if (!res.ok) {
         let errorMessage = data.message || data.error || 'Failed to register application';
-        
+
         // If there are detailed validation errors (common in Spring Boot @Valid responses)
         if (data.details && typeof data.details === 'object') {
            // Extracting messages from the 'details' map used by our backend GlobalExceptionHandler
@@ -48,7 +48,7 @@ const RegisterApp = () => {
         } else if (data.errors && typeof data.errors === 'object') {
            errorMessage = Object.values(data.errors).join(', ');
         }
-        
+
         throw new Error(errorMessage);
       }
 
@@ -83,7 +83,7 @@ const RegisterApp = () => {
           confirmVariant="primary"
           showCancel={false}
         />
-        <Modal 
+        <Modal
           isOpen={isUnsavedModalOpen}
           onClose={() => setIsUnsavedModalOpen(false)}
           title="Unsaved Changes"
